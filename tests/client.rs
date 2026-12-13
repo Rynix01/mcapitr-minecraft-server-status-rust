@@ -187,7 +187,11 @@ async fn simple_status_and_text_field_behaviour() {
     );
     assert_eq!(
         client
-            .text_field("mc.hypixel.net", TextField::Players, &ModeOptions::default())
+            .text_field(
+                "mc.hypixel.net",
+                TextField::Players,
+                &ModeOptions::default()
+            )
             .await
             .expect("players"),
         Some("24000".to_string())

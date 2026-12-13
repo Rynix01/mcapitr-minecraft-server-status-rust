@@ -241,12 +241,7 @@ impl Client {
     ) -> Result<ServerStatus> {
         let addr = Self::clean_address(address)?;
         let mut query = Vec::new();
-        Self::apply_mode_query(
-            &mut query,
-            options.edition,
-            options.legacy,
-            options.bedrock,
-        )?;
+        Self::apply_mode_query(&mut query, options.edition, options.legacy, options.bedrock)?;
         if let Some(port) = options.query_port {
             if port == 0 {
                 return Err(Error::InvalidInput(
@@ -295,19 +290,10 @@ impl Client {
 
     /// Calls `GET /simple/{address}` and returns [`ServerState::Online`],
     /// [`ServerState::Stale`], or [`ServerState::Offline`].
-    pub async fn simple_status(
-        &self,
-        address: &str,
-        options: &ModeOptions,
-    ) -> Result<ServerState> {
+    pub async fn simple_status(&self, address: &str, options: &ModeOptions) -> Result<ServerState> {
         let addr = Self::clean_address(address)?;
         let mut query = Vec::new();
-        Self::apply_mode_query(
-            &mut query,
-            options.edition,
-            options.legacy,
-            options.bedrock,
-        )?;
+        Self::apply_mode_query(&mut query, options.edition, options.legacy, options.bedrock)?;
         let url = self.endpoint_url(&["simple", addr], &query)?;
         let resp = self
             .http
@@ -355,12 +341,7 @@ impl Client {
     ) -> Result<Option<String>> {
         let addr = Self::clean_address(address)?;
         let mut query = Vec::new();
-        Self::apply_mode_query(
-            &mut query,
-            options.edition,
-            options.legacy,
-            options.bedrock,
-        )?;
+        Self::apply_mode_query(&mut query, options.edition, options.legacy, options.bedrock)?;
         let url = self.endpoint_url(&["text", addr, field.as_str()], &query)?;
         let resp = self
             .http
@@ -638,12 +619,7 @@ impl Client {
     pub fn badge_url(&self, address: &str, options: &ModeOptions) -> Result<Url> {
         let addr = Self::clean_address(address)?;
         let mut query = Vec::new();
-        Self::apply_mode_query(
-            &mut query,
-            options.edition,
-            options.legacy,
-            options.bedrock,
-        )?;
+        Self::apply_mode_query(&mut query, options.edition, options.legacy, options.bedrock)?;
         self.endpoint_url(&["badge", addr], &query)
     }
 

@@ -28,12 +28,12 @@ mod models;
 pub use client::{Client, ClientBuilder, DEFAULT_BASE_URL, DEFAULT_TIMEOUT, MAX_BULK_TARGETS};
 pub use error::Error;
 pub use models::{
-    BannerOptions, BulkStatusItem, BulkStatusResponse, BulkTarget, DiagnosticStep,
-    DiagnosticsData, DiagnosticsResponse, Edition, HealthResponse, HistoryOptions, HistoryPeriod,
-    HistoryResponse, IconOptions, JavaQueryData, JavaQueryPlayers, ModDetail, ModeOptions,
-    MotdBannerOptions, MotdInfo, PlayerSample, PlayersInfo, QueryMeta, ServerState, ServerStatus,
-    ServersOptions, ServersResponse, SrvRecord, StatsResponse, StatusOptions, TargetEndpoint,
-    TextField, TrendServer, TrendsOptions, TrendsResponse, VersionInfo,
+    BannerOptions, BulkStatusItem, BulkStatusResponse, BulkTarget, DiagnosticStep, DiagnosticsData,
+    DiagnosticsResponse, Edition, HealthResponse, HistoryOptions, HistoryPeriod, HistoryResponse,
+    IconOptions, JavaQueryData, JavaQueryPlayers, ModDetail, ModeOptions, MotdBannerOptions,
+    MotdInfo, PlayerSample, PlayersInfo, QueryMeta, ServerState, ServerStatus, ServersOptions,
+    ServersResponse, SrvRecord, StatsResponse, StatusOptions, TargetEndpoint, TextField,
+    TrendServer, TrendsOptions, TrendsResponse, VersionInfo,
 };
 
 /// Result alias using [`Error`].
